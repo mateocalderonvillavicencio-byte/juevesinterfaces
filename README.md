@@ -37,9 +37,9 @@ ng build
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
-## Backend Python
+## Backend Python (SQLite)
 
-El backend de la tienda está en la carpeta `backend`.
+El backend de la tienda está en la carpeta `backend`. Ahora usa SQLite por defecto (no requiere PostgreSQL).
 
 ```bash
 cd backend
@@ -47,7 +47,7 @@ python -m pip install -r requirements.txt
 uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-La API expone los endpoints principales de la tienda, por ejemplo:
+La API expone los endpoints principales de la tienda.
 
 - `GET /products`
 - `GET /cart`

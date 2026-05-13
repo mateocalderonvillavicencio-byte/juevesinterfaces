@@ -11,30 +11,24 @@ python -m pip install -r requirements.txt
 
 ## Ejecutar servidor
 
-Antes de iniciar, asegúrate de tener PostgreSQL instalado y una base de datos creada.
+El backend usa SQLite por defecto (no requiere PostgreSQL). Para ejecutar:
 
 ```bash
-# Ejemplo con psql
-createdb tienda
+cd backend
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-Configura la URL de conexión con la variable de entorno `DATABASE_URL`:
+El backend inicializará las tablas automáticamente en el archivo `tienda.db` y colocará los datos de ejemplo.
+
+### Configuración de base de datos (opcional)
+
+Puedes usar PostgreSQL configurando la variable de entorno `DATABASE_URL`:
 
 ```bash
 export DATABASE_URL="postgresql+psycopg2://usuario:contraseña@localhost:5432/tienda"
 # En PowerShell:
 # $env:DATABASE_URL = "postgresql+psycopg2://usuario:contraseña@localhost:5432/tienda"
 ```
-
-Instala las dependencias y ejecuta el servidor:
-
-```bash
-cd backend
-python -m pip install -r requirements.txt
-uvicorn main:app --reload --host 0.0.0.0 --port 8000
-```
-
-El backend inicializará las tablas y colocará los datos de ejemplo en PostgreSQL.
 
 ## Endpoints principales
 

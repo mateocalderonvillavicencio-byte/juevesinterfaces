@@ -1,0 +1,14 @@
+﻿=== CÓMO EJECUTAR EL PROYECTO ===
+
+FRONTEND (Angular):
+  cd MauricioProject
+  npm run start
+  → http://localhost:4200
+
+BACKEND (FastAPI - SQLite):
+  cd MauricioProject/backend
+  uvicorn main:app --reload --host 0.0.0.0 --port 8000
+  → http://localhost:8000
+
+El backend usa SQLite (archivo tienda.db), sin PostgreSQL Needed.
+El frontend usa localStorage; autenticación requiere backend.
